@@ -1,0 +1,30 @@
+@model IEnumerable<Bar.Models.Drinks>
+
+<h2>Cocktail Menu</h2>
+<table class="table">
+@foreach (var drink in Model)
+{
+    <tr>
+        <td>@drink.DrinkName</td>
+        <td>@drink.Details</td>
+        <td>@drink.DrinkPrice.ToString("C")</td>
+        <td>
+            <form asp-action="Create" method="post" onsubmit="notifyParent(event)">
+                <input type="hidden" name="orderId" value="@drink.Id" />
+                <input type="hidden" name="drinkName" value="@drink.DrinkName" />
+                <input type="text" name="customerName" placeholder="Your Name" class="form-control" required />
+                <button type="submit" class="btn btn-primary mt-1">Order</button>
+            </form>
+        </td>
+    </tr>
+}
+</table>
+
+<script>
+function notifyParent(event) {
+    // Let the form submit first
+    setTimeout(() => {
+        window.parent.postMessage('orderPlaced', '*');
+    }, 100); // tiny delay ensures DB update
+}
+</script>

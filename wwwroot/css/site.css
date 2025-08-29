@@ -1,0 +1,107 @@
+
+body {
+    background-color: #ffe6f0; /* Baby pink background */
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Headings --- */
+h2 {
+    color: #ff66b3; /* Slightly darker pink */
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* --- Table Styles --- */
+table {
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #ffb3d9; /* Light pink header */
+    color: #fff;
+    font-weight: 600;
+}
+
+td {
+    vertical-align: middle;
+}
+
+/* --- Buttons --- */
+.btn-success {
+    background-color: #ff66b3;
+    border: none;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #ff3385;
+}
+
+.btn-danger {
+    background-color: #ff4d94;
+    border: none;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #e60073;
+}
+
+
+.nav-tabs .nav-link.active {
+    background-color: #ffb3d9;
+    color: #fff;
+    font-weight: bold;
+}
+
+.nav-tabs .nav-link {
+    color: #ff66b3;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #e60073;
+}
+
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+
+.card .btn-success {
+    width: 100%;
+}
+
+iframe {
+    border-radius: 10px;
+    border: 1px solid #ffb3d9;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+footer {
+    background-color: #fff0f5;
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #ffb3d9;
+    color: #ff66b3;
+}
+
+.form-select {
+    border-radius: 5px;
+    border: 1px solid #ffb3d9;
+}

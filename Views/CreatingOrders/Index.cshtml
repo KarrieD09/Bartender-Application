@@ -1,0 +1,72 @@
+@model IEnumerable<Bar.Models.Order>
+@{
+    ViewData["Title"] = "Bartender App";
+    var drinks = ViewBag.Drinks as List<Bar.Models.Drinks>;
+}
+
+<h1 class="text-center mb-4">🍹 Bartender App</h1>
+
+<div class="row">
+    <!-- Menu -->
+    <div class="col-md-6">
+        <h3>Cocktail Menu</h3>
+        <table class="table table-hover">
+            @foreach(var drink in drinks)
+            {
+                <tr>
+                    <td>@drink.DrinkName</td>
+                    <td>@drink.Details</td>
+                    <td>@drink.DrinkPrice.ToString("C")</td>
+                    <td>
+                        <form asp-action="Create" method="post">
+                            <input type="hidden" name="drinkId" value="@drink.Id" />
+                            <input type="text" name="customerName" placeholder="Your Name" class="form-control mb-1" required />
+                            <button type="submit" class="btn btn-primary btn-sm">Order</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+
+    <!-- Queue -->
+    <div class="col-md-6">
+        <h3>Order Queue</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Drink</th>
+                    <th>Customer</th>
+                    <th>Order Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var order in Model)
+                {
+                    <tr>
+                        <td>@order.DrinkName</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.OrderTime.ToString("g")</td>
+                        <td>@order.OrderStatus</td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@order.Id" />
+                                <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="Pending" selected="@("Pending"==order.OrderStatus)">Pending</option>
+                                    <option value="Ready" selected="@("Ready"==order.OrderStatus)">Ready</option>
+                                </select>
+                                <button type="submit" class="btn btn-success btn-sm">Update</button>
+                            </form>
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@order.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

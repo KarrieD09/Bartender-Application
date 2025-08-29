@@ -1,0 +1,45 @@
+@model IEnumerable<Bar.Models.Order>
+
+<h2>Order Queue</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Drink</th>
+            <th>Customer</th>
+            <th>Order Time</th>
+            <th>Status</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td>@order.OrderId</td>
+            <td>@order.DrinkName</td>
+            <td>@order.CustomerName</td>
+            <td>@order.OrderTime.ToString("g")</td>
+            <td>@order.OrderStatus</td>
+            <td>
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="id" value="@order.Id" />
+                    <select name="status" class="form-select">
+                        <option value="Pending" selected="@("Pending" == order.OrderStatus)">Pending</option>
+                        <option value="Ready" selected="@("Ready" == order.OrderStatus)">Ready</option>
+                    </select>
+                    <button type="submit" class="btn btn-success btn-sm mt-2">Update</button>
+                </form>
+            </td>
+            <td>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@order.Id" />
+                    <button type="submit" class="btn btn-danger btn-sm mt-2">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
